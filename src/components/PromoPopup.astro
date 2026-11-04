@@ -1,0 +1,98 @@
+---
+import { PROMO, promoLive } from "../lib/promo";
+const img = PROMO.image;
+---
+
+{promoLive() && (
+  <dialog
+    class="promo-dialog"
+    data-promo-popup
+    data-promo-id={PROMO.id}
+    data-promo-ends={PROMO.endsAt}
+    aria-label={PROMO.strip.title}
+  >
+    <a href={PROMO.href} target="_blank" rel="noopener" data-promo-placement="popup" class="block">
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${img.webp800} 800w, ${img.webp1400} 1400w`}
+          sizes="(min-width: 800px) 720px, 92vw"
+        />
+        <img
+          src={img.jpg1400}
+          width={img.width}
+          height={img.height}
+          alt={img.alt}
+          fetchpriority="low"
+          class="block w-full h-auto shadow-2xl"
+        />
+      </picture>
+    </a>
+    <button
+      type="button"
+      data-promo-close
+      autofocus
+      aria-label="Close"
+      class="absolute -top-11 right-0 sm:top-3 sm:right-3 w-9 h-9 rounded-full bg-cream text-ink sm:bg-ink/80 sm:text-cream flex items-center justify-center hover:bg-ink hover:text-cream transition focus-visible:outline-2 focus-visible:outline-gold"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </dialog>
+)}
+
+<script>
+  // Popup: opens once per visitor shortly after load; closing it (X, Esc,
+  // backdrop click, or clicking through to OpenTable) is remembered.
+  const dialog = document.querySelector<HTMLDialogElement>("[data-promo-popup]");
+  if (dialog && typeof dialog.showModal === "function") {
+    const key = `scotts-promo-dismissed:${dialog.dataset.promoId}`;
+    let seen = false;
+    try { seen = localStorage.getItem(key) === "1"; } catch {}
+    if (!seen && Date.now() < Date.parse(dialog.dataset.promoEnds ?? "")) {
+      setTimeout(() => { if (!dialog.open) dialog.showModal(); }, 1200);
+    }
+    dialog.addEventListener("close", () => {
+      try { localStorage.setItem(key, "1"); } catch {}
+    });
+    dialog.querySelector("[data-promo-close]")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.querySelector("a")?.addEventListener("click", () => dialog.close());
+  }
+
+  // GA4 click tracking for both placements (strip + popup).
+  document.querySelectorAll<HTMLElement>("[data-promo-placement]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const gtag = (window as any).gtag;
+      if (typeof gtag === "function") {
+        gtag("event", "promo_click", { promo_id: "thanksgiving-2026", placement: el.dataset.promoPlacement });
+      }
+    });
+  });
+</script>
+
+<style is:global>
+  /* Tailwind's preflight zeroes dialog margins, so re-center explicitly. */
+  .promo-dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    max-width: none;
+    max-height: none;
+    width: min(92vw, 720px, 124vh);
+    width: min(92vw, 720px, 124svh);
+  }
+  .promo-dialog::backdrop { background: rgb(26 28 29 / 0.72); }
+  .promo-dialog[open] { animation: promoIn 0.35s ease-out both; }
+  @keyframes promoIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .promo-dialog[open] { animation: none; }
+  }
+  html:has(.promo-dialog[open]) { overflow: hidden; }
+</style>

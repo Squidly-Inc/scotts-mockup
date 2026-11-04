@@ -15,6 +15,7 @@ const url = (p: string) => `${base}${p}`;
   data-header
   data-hero-header={transparent ? "" : undefined}
 >
+  <slot name="announcement" />
   <div class="max-w-7xl mx-auto px-5 sm:px-8 py-4 flex items-center justify-between" data-header-inner>
     <a href={url("/")} class="block">
       <img src={url("/scotts-seafood-sj-white.png")} alt="Scott's Seafood San Jose" class="w-auto" data-logo />

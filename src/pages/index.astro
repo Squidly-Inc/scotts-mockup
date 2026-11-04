@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PromoStrip from "../components/PromoStrip.astro";
+import PromoPopup from "../components/PromoPopup.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = (p: string) => `${base}${p}`;
@@ -34,6 +36,7 @@ const offerings = [
   title="Scott's Seafood San Jose | Coastal Cuisine. Elevated Experience."
   transparentHeader={true}
 >
+  <PromoStrip slot="announcement" />
   <!-- HERO -->
   <section class="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
     <video
@@ -241,4 +244,5 @@ const offerings = [
       </div>
     </div>
   </section>
+  <PromoPopup />
 </Layout>

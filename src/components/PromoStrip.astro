@@ -1,0 +1,28 @@
+---
+import { PROMO, promoLive } from "../lib/promo";
+---
+
+{promoLive() && (
+  <a
+    href={PROMO.href}
+    target="_blank"
+    rel="noopener"
+    data-promo-strip
+    data-promo-ends={PROMO.endsAt}
+    data-promo-placement="strip"
+    class="block bg-cream text-ink text-center text-[0.7rem] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.18em] px-3 sm:px-4 py-2.5 hover:bg-gold-light transition"
+  >
+    <span class="font-semibold">{PROMO.strip.title}</span>
+    <span class="hidden sm:inline text-ink/70"> · {PROMO.strip.detail}</span>
+    <span class="text-gold-deep font-semibold ml-2 sm:ml-4 whitespace-nowrap">
+      <span class="hidden sm:inline">{PROMO.strip.cta}</span>
+      <span class="sm:hidden">Reserve</span> →
+    </span>
+  </a>
+  <script is:inline>
+    (function () {
+      var el = document.currentScript && document.currentScript.previousElementSibling;
+      if (el && Date.now() >= Date.parse(el.getAttribute("data-promo-ends"))) el.remove();
+    })();
+  </script>
+)}
