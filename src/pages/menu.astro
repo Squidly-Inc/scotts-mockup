@@ -59,19 +59,19 @@ const lunch: Menu = {
     {
       title: "Scott's Classics",
       items: [
-        { name: "Seafood Sauté", desc: "Wild Mexican prawns, diver scallops, and sweet Dungeness crab over jasmine rice with haricots verts and lemon beurre blanc made with white wine.", price: "46" },
-        { name: "Scott's Famous Cioppino", desc: "A San Francisco classic featuring Dungeness crab, shrimp, scallops, fresh fish, mussels, clams, and calamari in a robust tomato, white wine, and herb broth. Served with garlic sourdough.", price: "48" },
+        { name: "Seafood Sauté", desc: "Wild Mexican prawns, diver scallops, and sweet Dungeness crab served with jasmine rice with seasonal vegetables and lemon beurre blanc sauce.", price: "46" },
+        { name: "Scott's Famous Cioppino", desc: "A San Francisco classic featuring Dungeness crab, shrimp, scallops, fresh fish, mussels, clams, and calamari in a tomato, white wine, and herb broth. Served with garlic sourdough.", price: "48" },
         { name: "Petrale Sole Doré", desc: "Petrale sole lightly dusted with flour, dipped in an egg-and-milk wash, and grilled until golden. Served with lemon-caper beurre blanc, French fries, and seasonal vegetables.", price: "42" },
       ],
     },
     {
       title: "Other Entrées",
       items: [
-        { name: "Blackened Grilled Salmon", desc: "Fresh Atlantic salmon, blackened and grilled, served with two prawns, buttery mashed potatoes, garlic broccolini, and lemon beurre blanc.", price: "46" },
-        { name: "Rainbow Trout", desc: "Grilled, chive-crusted rainbow trout topped with crabmeat, sautéed mushrooms, cherry tomatoes, capers, and fresh herbs. Served with garlic mashed potatoes, broccolini, and lemon beurre blanc.", price: "45" },
+        { name: "Blackened Grilled Salmon", desc: "Fresh Atlantic salmon, blackened and grilled, served with two prawns, garlic mashed potatoes, grilled asparagus, and lemon beurre blanc.", price: "46" },
+        { name: "Rainbow Trout", desc: "Grilled, chive-crusted rainbow trout topped with crabmeat, sautéed mushrooms, cherry tomatoes, capers, and fresh herbs. Served with garlic mashed potatoes, sautéed broccolini, and lemon beurre blanc.", price: "45" },
         { name: "Linguine & Clams", desc: "Linguine with fresh Manila clams in a white wine and garlic butter sauce with chili flakes and parsley.", price: "35" },
-        { name: "Mushroom Ravioli", desc: "Wild mushroom ravioli, roasted wild mushrooms, white wine Parmesan cream, fresh thyme, shaved Parmesan, and microgreens.", price: "33", v: true },
-        { name: "Filet Mignon", desc: "6 oz filet mignon with creamy garlic mashed potatoes, grilled asparagus, crispy onions, and mushroom demi-glace.", price: "45", raw: true },
+        { name: "Mushroom Ravioli", desc: "Wild mushroom ravioli, asparagus tips, shitake mushrooms, cherry tomatoes, white wine lemon butter sauce, fresh herbs, shaved Parmesan, and microgreens.", price: "33", v: true },
+        { name: "Filet Mignon", desc: "6 oz filet mignon with garlic mashed potatoes, grilled asparagus, crispy onions, and mushroom demi-glace.", price: "45", raw: true },
         { name: "Chicken Madeira", desc: "Chicken breast with garlic mashed potatoes, sautéed broccolini, and a creamy Madeira mushroom sauce.", price: "34" },
       ],
     },
@@ -93,8 +93,8 @@ const dinner: Menu = {
         { name: "Steamed Manila Clams", desc: "Manila clams steamed in a buttery white wine and clam broth with garlic, onions, and red chili flakes.", price: "24" },
         { name: "Fried Calamari", desc: "Lightly fried calamari served with lemon-shallot beurre blanc.", price: "21" },
         { name: "Tempura Cauliflower", desc: "Crispy cauliflower in tempura batter, served with smoked jalapeño crema.", price: "19", v: true },
-        { name: "Cold Seafood Sampler", desc: "1 lb of king crab legs and claws, 8 chilled Mexican prawns (U-12), and 8 oysters on the half shell. Served over ice with cocktail sauce, mignonette, and fresh lemon.", price: "185", raw: true },
-        { name: "Hot Seafood Sampler", desc: "A 12 oz Australian lobster tail, 8 jumbo prawns (U-12), 8 scallops, 12 mussels, 8 clams, and 8 oz of calamari, finished with garlic and white wine butter. Served with toasted sourdough.", price: "185" },
+        { name: "Cold Seafood Sampler", desc: "One lb. of king crab legs and claws, 8 chilled Mexican prawns, and 8 oysters on the half shell. Served over ice with cocktail sauce, mignonette, and fresh lemon.", price: "185", raw: true },
+        { name: "Hot Seafood Sampler", desc: "A 12 oz Australian lobster tail, 8 Mexican prawns, 8 scallops, 12 mussels, 12 clams, and 8 oz of calamari, finished with garlic and white wine butter. Served with garlic sourdough.", price: "185" },
       ],
     },
     {
@@ -113,25 +113,25 @@ const dinner: Menu = {
       items: [
         { name: "Linguine & Clams", desc: "Linguine with fresh Manila clams in a white wine and garlic butter sauce with chili flakes and parsley.", price: "35" },
         { name: "Salmon Rigatoni", desc: "Rigatoni with grilled salmon, red bell peppers, mushrooms, sweet peas, and bacon in a basil pesto cream sauce.", price: "39" },
-        { name: "Dungeness Crab Angel Hair", desc: "Angel hair pasta with sweet Dungeness crab, smoked andouille sausage, and blistered cherry tomatoes, tossed with garlic, white wine, lemon, fresh herbs, and extra-virgin olive oil.", price: "42" },
-        { name: "Mushroom Ravioli", desc: "Wild mushroom ravioli, roasted wild mushrooms, white wine Parmesan cream, fresh thyme, shaved Parmesan, and microgreens.", price: "33", v: true },
+        { name: "Dungeness Crab Angel Hair", desc: "Angel hair pasta with sweet Dungeness crab, smoked andouille sausage, and cherry tomatoes, tossed with garlic, white wine, lemon, fresh herbs, and extra-virgin olive oil.", price: "42" },
+        { name: "Mushroom Ravioli", desc: "Wild mushroom ravioli, asparagus tips, shitake mushrooms, cherry tomatoes, white wine lemon butter sauce, fresh herbs, shaved Parmesan, and microgreens.", price: "33", v: true },
       ],
     },
     {
       title: "Seafood Entrées",
       items: [
         { name: "Grilled Halibut", desc: "Grilled Alaskan halibut, sautéed artichokes, spinach, mushrooms, blistered cherry tomatoes, Yukon Gold potatoes, and asparagus cream sauce.", price: "48" },
-        { name: "Almond-Crusted Sea Bass", desc: "Almond-crusted blue nose sea bass, creamy garlic mashed potatoes, sautéed spinach, roasted cherry tomatoes, fresh herbs, and a light aged balsamic reduction.", price: "48" },
-        { name: "Blackened Grilled Salmon", desc: "Fresh Atlantic salmon, blackened and grilled, served with two prawns, buttery mashed potatoes, garlic broccolini, and lemon beurre blanc.", price: "46" },
+        { name: "Almond-Crusted Sea Bass", desc: "Almond-crusted blue nose sea bass, garlic mashed potatoes, sautéed spinach, roasted cherry tomatoes, fresh herbs, and a light aged balsamic reduction.", price: "48" },
+        { name: "Blackened Grilled Salmon", desc: "Fresh Atlantic salmon, blackened and grilled, served with two prawns, garlic mashed potatoes, grilled asparagus, and lemon beurre blanc.", price: "46" },
         { name: "Rainbow Trout", desc: "Grilled, chive-crusted rainbow trout topped with crabmeat, sautéed mushrooms, cherry tomatoes, capers, and fresh herbs. Served with garlic mashed potatoes, broccolini, and lemon beurre blanc.", price: "45" },
-        { name: "Australian Lobster Tail", desc: "Sweet, delicate 12 oz lobster tail from northern Australia, served with roasted red potatoes, grilled asparagus, drawn butter, and grilled lemon.", price: "MP" },
+        { name: "Australian Lobster Tail", desc: "Sweet, delicate 12 oz lobster tail from northern Australia, served with roasted red potatoes, grilled asparagus, drawn butter.", price: "MP" },
       ],
     },
     {
       title: "Scott's Classics",
       items: [
-        { name: "Seafood Sauté", desc: "Wild Mexican prawns, diver scallops, and sweet Dungeness crab over jasmine rice with haricots verts and lemon beurre blanc made with white wine.", price: "46" },
-        { name: "Scott's Famous Cioppino", desc: "A San Francisco classic featuring Dungeness crab, shrimp, scallops, fresh fish, mussels, clams, and calamari in a robust tomato, white wine, and herb broth. Served with garlic sourdough.", price: "48" },
+        { name: "Seafood Sauté", desc: "Wild Mexican prawns, diver scallops, and sweet Dungeness crab served with jasmine rice with seasonal vegetables and lemon beurre blanc sauce.", price: "46" },
+        { name: "Scott's Famous Cioppino", desc: "A San Francisco classic featuring Dungeness crab, shrimp, scallops, fresh fish, mussels, clams, and calamari in a tomato, white wine, and herb broth. Served with garlic sourdough.", price: "48" },
         { name: "Petrale Sole Doré", desc: "Petrale sole lightly dusted with flour, dipped in an egg-and-milk wash, and grilled until golden. Served with lemon-caper beurre blanc, French fries, and seasonal vegetables.", price: "42" },
         { name: "Scott's Paella", desc: "Saffron-infused rice with Spanish chorizo, clams, mussels, wild Mexican prawns, fresh fish, calamari, roasted peppers, peas, and fresh herbs.", price: "52" },
       ],
@@ -139,9 +139,9 @@ const dinner: Menu = {
     {
       title: "From the Grill",
       items: [
-        { name: "Filet Mignon", desc: "8 oz filet mignon with creamy garlic mashed potatoes, grilled asparagus, crispy onions, and mushroom demi-glace.", price: "65", raw: true },
+        { name: "Filet Mignon", desc: "8 oz filet mignon with garlic mashed potatoes, grilled asparagus, crispy onions, and mushroom demi-glace.", price: "65", raw: true },
         { name: "Boneless Ribeye Steak", desc: "14 oz boneless ribeye with roasted Yukon potatoes, sautéed broccolini, grilled onions, and lemon-oregano sauce.", price: "72", raw: true },
-        { name: "New York Steak", desc: "12 oz New York strip with potatoes au gratin, grilled asparagus, blue cheese butter, and red wine Bordelaise sauce.", price: "68", raw: true },
+        { name: "New York Steak", desc: "12 oz New York strip with garlic mashed potatoes, grilled asparagus, blue cheese butter, and red wine Bordelaise sauce.", price: "68", raw: true },
         { name: "Grilled Lamb Chops", desc: "Three grilled New Zealand lamb chops with roasted Yukon potatoes, sautéed broccolini, and lemon-oregano sauce.", price: "56", raw: true },
         { name: "Scott's Classic Surf & Turf", desc: "8 oz filet mignon with demi-glace and a 12 oz Australian lobster tail with drawn butter. Served with roasted red potatoes and grilled asparagus.", price: "MP", raw: true },
         { name: "Chicken Madeira", desc: "Chicken breast with garlic mashed potatoes, sautéed broccolini, and a creamy Madeira mushroom sauce.", price: "34" },
@@ -168,7 +168,7 @@ const bar: Menu = {
       title: "Scott's Classics",
       items: [
         { name: "Old Fashioned", desc: "Woodford Reserve, demerara sugar, orange bitters.", price: "19" },
-        { name: "Sangria", desc: "Red wine, white wine, Spanish brandy, fruit citrus, fresh fruit.", price: "19" },
+        { name: "Sangria", desc: "Red wine, white wine, Spanish brandy, citrus, and fresh fruit.", price: "19" },
         { name: "Maple Manhattan", desc: "Knob Creek maple bourbon, bitters, sweet vermouth.", price: "18" },
         { name: "Coral Cosmopolitan", desc: "Absolut mandarin vodka, orange liqueur, cranberry juice.", price: "18" },
       ],
@@ -193,14 +193,14 @@ const bar: Menu = {
     {
       title: "Draft Beers",
       items: [
-        { name: "Stella Artois", desc: "Belgium", price: "10" },
-        { name: "Lagunitas IPA", desc: "Petaluma, CA", price: "10" },
-        { name: "Blue Moon", desc: "Colorado", price: "10" },
-        { name: "Modelo Especial", desc: "Mexico", price: "10" },
-        { name: "Kona Longboard", desc: "Hawaii", price: "10" },
-        { name: "Pacifico", desc: "Mexico", price: "10" },
-        { name: "Sierra Nevada Hazy", desc: "Chico, CA", price: "10" },
-        { name: "Coors Light", desc: "Colorado", price: "9" },
+        { name: "Stella Artois", desc: "Belgium", price: "11" },
+        { name: "Lagunitas IPA", desc: "Petaluma, CA", price: "11" },
+        { name: "Blue Moon", desc: "Colorado", price: "11" },
+        { name: "Modelo Especial", desc: "Mexico", price: "11" },
+        { name: "Cali Squeeze Blood Orange", desc: "Paso Robles", price: "11" },
+        { name: "Pacifico", desc: "Mexico", price: "11" },
+        { name: "Sierra Nevada Hazy", desc: "Chico, CA", price: "11" },
+        { name: "Modelo Negra", desc: "Mexico", price: "11" },
       ],
     },
     {
@@ -208,7 +208,37 @@ const bar: Menu = {
       items: [
         { name: "Corona", desc: "Mexico", price: "9" },
         { name: "Bud Light", desc: "Missouri", price: "9" },
-        { name: "Stella Non-Alcoholic", desc: "Belgium", price: "8" },
+        { name: "Heineken 0.0", desc: "Non-Alcoholic · Netherlands", price: "8" },
+      ],
+    },
+    {
+      title: "Mocktails",
+      items: [
+        { name: "Tropical Escape", desc: "Pineapple juice, coconut cream, fresh lemon, soda water.", price: "9" },
+        { name: "Garden Mule", desc: "Lime juice, ginger beer, mint.", price: "9" },
+        { name: "Cucumber Refresher", desc: "Cucumber, mint, lime, soda water.", price: "9" },
+      ],
+    },
+    {
+      title: "Bottled Water",
+      items: [
+        { name: "San Pellegrino", desc: "Sparkling mineral water", price: "11" },
+        { name: "Acqua Panna", desc: "Natural spring water", price: "11" },
+      ],
+    },
+    {
+      title: "Juices",
+      items: [
+        { name: "Orange Juice", price: "6" },
+        { name: "Cranberry Juice", price: "6" },
+        { name: "Pineapple Juice", price: "6" },
+      ],
+    },
+    {
+      title: "Energy Drinks",
+      items: [
+        { name: "Red Bull", price: "7" },
+        { name: "Sugar-Free Red Bull", price: "7" },
       ],
     },
   ],
@@ -217,21 +247,20 @@ const bar: Menu = {
 const happyHour: Menu = {
   id: "happy-hour",
   label: "Happy Hour",
-  sub: "Scott's Social Hour · Monday to Saturday · 3 PM to 6 PM · Bar, Lounge, Patio",
+  sub: "Scott's Social Hour · Monday to Saturday · 3:30 PM to 5:30 PM · Bar, Lounge, Patio",
   sections: [
     {
       title: "Bites",
       items: [
-        { name: "The Social Tower", desc: "6 fresh oysters on the half shell, 6 shrimp cocktail Veracruz, yellowtail hamachi, crispy calamari, truffle garlic fries, champagne mignonette, cocktail sauce, citrus ponzu, smoked jalapeño crema.", price: "58", raw: true },
-        { name: "Fresh Oysters on the Half Shell", desc: "Champagne mignonette & fresh lemon. Minimum order 6.", price: "$2 each", raw: true },
-        { name: "Shrimp Cocktail Veracruz", desc: "Wild Mexican shrimp, avocado & signature cocktail sauce.", price: "18" },
-        { name: "Fried Calamari", desc: "Lemon shallot beurre blanc.", price: "15" },
-        { name: "Tempura Fried Cauliflower", desc: "Smoked jalapeño crema.", price: "13", v: true },
+        { name: "Fresh Oysters on the Half Shell", desc: "Champagne mignonette and fresh lemon. Minimum order of six.", price: "$2 each", raw: true },
+        { name: "Bacon Wrapped Prawns", desc: "Three jumbo wild prawns wrapped in applewood-smoked bacon with Monterey Jack cheese and jalapeño. Served with cole slaw and chipotle aioli.", price: "18" },
+        { name: "Fried Calamari", desc: "Served with lemon-shallot beurre blanc.", price: "15" },
+        { name: "Tempura Cauliflower", desc: "Smoked jalapeño crema.", price: "13", v: true },
         { name: "Truffle Parmesan Fries", desc: "White truffle oil, Parmesan, parsley, roasted garlic aioli.", price: "11", v: true },
-        { name: "Crispy Brussels Sprouts", desc: "Sweet chili glaze, crispy shallots, toasted almonds.", price: "13", v: true },
-        { name: "Scott's Burger Sliders", desc: "White cheddar, grilled onions, house sauce.", price: "16" },
-        { name: "Steak Bites", desc: "Chimichurri sauce.", price: "18" },
-        { name: "Baja Fish Tacos", desc: "Beer-battered cod, avocado crema, cabbage slaw.", price: "16" },
+        { name: "Chicken Flautas", desc: "Three crispy flautas filled with chicken tinga, served with shredded iceberg lettuce, crema, queso fresco, and guacamole.", price: "13" },
+        { name: "Beef Sliders", desc: "Three beef sliders topped with cheddar cheese, grilled onions, and BBQ sauce. Served with a pickle.", price: "16", raw: true },
+        { name: "Veggie Spring Rolls", desc: "Crispy vegetable spring rolls served with sweet chili dipping sauce.", price: "13", v: true },
+        { name: "The Social Tower", desc: "Perfect for sharing. Five fresh oysters on the half shell, five chilled prawns, fresh yellowtail Hamachi, fried calamari, truffle parmesan fries, Champagne mignonette, cocktail sauce, citrus ponzu, fresh lemon.", price: "58", raw: true },
       ],
     },
     {
@@ -239,14 +268,24 @@ const happyHour: Menu = {
       items: [
         { name: "Harbor Mule", desc: "Tito's handmade vodka, ginger beer, fresh lime.", price: "10" },
         { name: "Golden Coast Spritz", desc: "Aperol, sparkling wine, soda water, fresh orange.", price: "10" },
-        { name: "Old Fashioned", desc: "Woodford Reserve, demerara sugar, aromatic bitters.", price: "12" },
-        { name: "Espresso Martini", desc: "Ketel One vodka, Baileys Irish cream, Kahlúa, fresh espresso.", price: "13" },
-        { name: "Corazón Puro Margarita", desc: "Reposado tequila, pomegranate juice, orange liqueur, agave nectar, fresh lime.", price: "12" },
-        { name: "Sangria", desc: "House-made red wine sangria with fresh citrus.", price: "12" },
-        { name: "Scott's Martini", desc: "Choice of Tito's vodka or Bombay Sapphire gin with blue cheese olives or a lemon twist.", price: "13" },
-        { name: "Blueberry Lemon Drop", desc: "Stoli blueberry vodka, muddled blueberries, fresh lemon, triple sec.", price: "12" },
+        { name: "Old Fashioned", desc: "Woodford Reserve, demerara sugar, aromatic bitters.", price: "10" },
+        { name: "Espresso Martini", desc: "Ketel One vodka, Baileys Irish cream, Kahlúa, fresh espresso.", price: "10" },
+        { name: "Corazón Puro Margarita", desc: "Reposado tequila, pomegranate juice, orange liqueur, agave nectar, fresh lime.", price: "10" },
+        { name: "Sangria", desc: "House-made red wine sangria with fresh citrus.", price: "10" },
+        { name: "Scott's Martini", desc: "Choice of Tito's vodka or Bombay Sapphire gin with blue cheese olives or a lemon twist.", price: "10" },
+        { name: "Blueberry Lemon Drop", desc: "Stoli blueberry vodka, muddled blueberries, fresh lemon, triple sec.", price: "10" },
+      ],
+    },
+    {
+      title: "Beer",
+      items: [
         { name: "Draft Beer", desc: "Any draft beer.", price: "7" },
-        { name: "Select House Wines", desc: "Any select house wine.", price: "8" },
+      ],
+    },
+    {
+      title: "Wine",
+      items: [
+        { name: "Select House Wines", desc: "Any select house wine.", price: "10" },
       ],
     },
   ],
