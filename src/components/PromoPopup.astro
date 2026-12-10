@@ -90,6 +90,14 @@ const closeTone = img.dark ? "sm:bg-cream/90 sm:text-ink" : "sm:bg-ink/80 sm:tex
     width: min(92vw, var(--promo-max, 720px), calc(88vh * var(--promo-ar, 1.414)));
     width: min(92vw, var(--promo-max, 720px), calc(88svh * var(--promo-ar, 1.414)));
   }
+  /* Below 640px the close button sits above the artwork, so leave room for it
+     on short screens (a small phone held sideways). */
+  @media (max-width: 639.98px) {
+    .promo-dialog {
+      width: min(92vw, var(--promo-max, 720px), calc((100vh - 104px) * var(--promo-ar, 1.414)));
+      width: min(92vw, var(--promo-max, 720px), calc((100svh - 104px) * var(--promo-ar, 1.414)));
+    }
+  }
   .promo-dialog::backdrop { background: rgb(26 28 29 / 0.72); }
   .promo-dialog[open] { animation: promoIn 0.35s ease-out both; }
   @keyframes promoIn {
