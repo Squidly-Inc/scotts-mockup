@@ -54,10 +54,11 @@ const days = HOLIDAY_HOURS.days;
       )}
     </div>
     <script is:inline>
-      (function () {
-        var el = document.currentScript && document.currentScript.previousElementSibling;
-        if (el && Date.now() >= Date.parse(el.getAttribute("data-holiday-ends"))) el.remove();
-      })();
+      // Look the notes up by attribute, not by position: Cloudflare's email
+      // protection can insert its own script tag just before this one.
+      document.querySelectorAll("[data-holiday-hours]").forEach(function (el) {
+        if (Date.now() >= Date.parse(el.getAttribute("data-holiday-ends"))) el.remove();
+      });
     </script>
   </>
 )}
