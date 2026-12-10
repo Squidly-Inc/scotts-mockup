@@ -1,6 +1,10 @@
 ---
 import { PROMO, promoLive } from "../lib/promo";
 const img = PROMO.image;
+// The popup is sized from the artwork's own shape: never wider than maxWidth or
+// 92% of the screen, never taller than 88% of it.
+const sizing = `--promo-max:${img.maxWidth}px;--promo-ar:${(img.width / img.height).toFixed(4)}`;
+const closeTone = img.dark ? "sm:bg-cream/90 sm:text-ink" : "sm:bg-ink/80 sm:text-cream";
 ---
 
 {promoLive() && (
@@ -10,16 +14,17 @@ const img = PROMO.image;
     data-promo-id={PROMO.id}
     data-promo-ends={PROMO.endsAt}
     aria-label={PROMO.strip.title}
+    style={sizing}
   >
-    <a href={PROMO.href} target="_blank" rel="noopener" data-promo-placement="popup" class="block">
+    <a href={PROMO.href} target="_blank" rel="noopener" data-promo-placement="popup" data-promo-id={PROMO.id} class="block">
       <picture>
         <source
           type="image/webp"
-          srcset={`${img.webp800} 800w, ${img.webp1400} 1400w`}
-          sizes="(min-width: 800px) 720px, 92vw"
+          srcset={`${img.webpSmall.src} ${img.webpSmall.width}w, ${img.webpLarge.src} ${img.webpLarge.width}w`}
+          sizes={`(min-width: ${Math.ceil(img.maxWidth / 0.92)}px) ${img.maxWidth}px, 92vw`}
         />
         <img
-          src={img.jpg1400}
+          src={img.jpg}
           width={img.width}
           height={img.height}
           alt={img.alt}
@@ -33,7 +38,7 @@ const img = PROMO.image;
       data-promo-close
       autofocus
       aria-label="Close"
-      class="absolute -top-11 right-0 sm:top-3 sm:right-3 w-9 h-9 rounded-full bg-cream text-ink sm:bg-ink/80 sm:text-cream flex items-center justify-center hover:bg-ink hover:text-cream transition focus-visible:outline-2 focus-visible:outline-gold"
+      class:list={["absolute -top-11 right-0 sm:top-3 sm:right-3 w-9 h-9 rounded-full bg-cream text-ink flex items-center justify-center hover:bg-ink hover:text-cream transition focus-visible:outline-2 focus-visible:outline-gold", closeTone]}
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18" />
@@ -66,7 +71,7 @@ const img = PROMO.image;
     el.addEventListener("click", () => {
       const gtag = (window as any).gtag;
       if (typeof gtag === "function") {
-        gtag("event", "promo_click", { promo_id: "thanksgiving-2026", placement: el.dataset.promoPlacement });
+        gtag("event", "promo_click", { promo_id: el.dataset.promoId, placement: el.dataset.promoPlacement });
       }
     });
   });
@@ -82,8 +87,8 @@ const img = PROMO.image;
     overflow: visible;
     max-width: none;
     max-height: none;
-    width: min(92vw, 720px, 124vh);
-    width: min(92vw, 720px, 124svh);
+    width: min(92vw, var(--promo-max, 720px), calc(88vh * var(--promo-ar, 1.414)));
+    width: min(92vw, var(--promo-max, 720px), calc(88svh * var(--promo-ar, 1.414)));
   }
   .promo-dialog::backdrop { background: rgb(26 28 29 / 0.72); }
   .promo-dialog[open] { animation: promoIn 0.35s ease-out both; }
