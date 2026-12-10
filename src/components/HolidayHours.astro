@@ -1,0 +1,63 @@
+---
+// Holiday hours note, placed right under a regular hours block.
+// `variant` matches the markup of the block it sits under.
+import { HOLIDAY_HOURS, holidayHoursLive } from "../lib/holidayHours";
+
+interface Props {
+  variant: "home" | "contact" | "footer";
+}
+const { variant } = Astro.props;
+const days = HOLIDAY_HOURS.days;
+---
+
+{holidayHoursLive() && (
+  <>
+    <div data-holiday-hours data-holiday-ends={HOLIDAY_HOURS.endsAt} class={variant === "contact" ? "mt-6" : "mt-4"}>
+      {variant === "home" && (
+        <>
+          <h4 class="text-xs uppercase tracking-widest text-gold-deep font-semibold mb-2">Holiday Hours</h4>
+          <p class="text-sm leading-relaxed">
+            {days.map((d, i) => (
+              <>
+                {d.name} · {d.label} · {d.hours}
+                {i < days.length - 1 && <br />}
+              </>
+            ))}
+          </p>
+        </>
+      )}
+      {variant === "contact" && (
+        <>
+          <h3 class="text-xs uppercase tracking-widest text-gold-deep font-semibold mb-3">Holiday Hours</h3>
+          <dl class="space-y-3 text-ink">
+            {days.map((d) => (
+              <div>
+                <dt class="font-semibold text-sm text-ink/70">{d.name}</dt>
+                <dd class="font-display text-lg">{d.label} · {d.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+      {variant === "footer" && (
+        <>
+          <h5 class="text-xs uppercase tracking-widest text-gold mb-2">Holiday Hours</h5>
+          <dl class="text-sm space-y-2 text-cream/70">
+            {days.map((d) => (
+              <div>
+                <dt class="font-semibold text-cream/90">{d.name}</dt>
+                <dd>{d.label} · {d.hours}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+    </div>
+    <script is:inline>
+      (function () {
+        var el = document.currentScript && document.currentScript.previousElementSibling;
+        if (el && Date.now() >= Date.parse(el.getAttribute("data-holiday-ends"))) el.remove();
+      })();
+    </script>
+  </>
+)}

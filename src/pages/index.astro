@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import PromoStrip from "../components/PromoStrip.astro";
 import PromoPopup from "../components/PromoPopup.astro";
+import HolidayHours from "../components/HolidayHours.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = (p: string) => `${base}${p}`;
@@ -227,6 +228,7 @@ const offerings = [
             <p class="text-xs italic text-ink/70 mt-3">
               Open Sundays for private events and select holidays.
             </p>
+            <HolidayHours variant="home" />
           </div>
         </div>
         <a href={url("/contact")} class="inline-block mt-8 text-teal-deep text-xs uppercase tracking-widest font-semibold border-b border-teal-deep pb-1 hover:text-gold-deep hover:border-gold">

@@ -1,5 +1,6 @@
 ---
 import { SITES } from "../lib/sites";
+import HolidayHours from "./HolidayHours.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = (p: string) => `${base}${p}`;
@@ -43,6 +44,7 @@ const url = (p: string) => `${base}${p}`;
       <p class="text-xs italic text-cream/65 mt-3">
         Open Sundays for private events and select holidays.
       </p>
+      <HolidayHours variant="footer" />
     </div>
   </div>
 

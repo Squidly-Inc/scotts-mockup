@@ -1,5 +1,6 @@
 ---
 // JSON-LD structured data (schema.org). Only facts stated on the site itself.
+import { HOLIDAY_HOURS, holidayHoursLive } from "../lib/holidayHours";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const abs = (p: string) => new URL(`${base}${p}`, Astro.site).href;
 
@@ -49,6 +50,18 @@ const graph = {
           closes: "21:00",
         },
       ],
+      // Dated holiday hours; a closed day is written as 00:00 to 00:00.
+      ...(holidayHoursLive()
+        ? {
+            specialOpeningHoursSpecification: HOLIDAY_HOURS.days.map((d) => ({
+              "@type": "OpeningHoursSpecification",
+              validFrom: d.date,
+              validThrough: d.date,
+              opens: d.opens ?? "00:00",
+              closes: d.closes ?? "00:00",
+            })),
+          }
+        : {}),
       hasMenu: abs("/menu/"),
       acceptsReservations: "https://www.opentable.com/scotts-seafood-san-jose",
       sameAs: [
