@@ -1,13 +1,13 @@
 import type { APIRoute } from "astro";
-import { HOLIDAY_HOURS, holidayHoursLive } from "../lib/holidayHours";
+import { liveHolidayDays } from "../lib/holidayHours";
 
 // Plain-text overview for AI engines (llms.txt convention).
 // Facts below are limited to what the site itself states.
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const abs = (p: string) => new URL(`${base}${p}`, site).href;
-  const holiday = holidayHoursLive()
-    ? ` Holiday hours: ${HOLIDAY_HOURS.days.map((d) => `${d.name} (${d.label}, ${d.date.slice(0, 4)}) ${d.plain}`).join("; ")}.`
+  const holiday = liveHolidayDays().length > 0
+    ? ` Holiday hours: ${liveHolidayDays().map((d) => `${d.name} (${d.label}, ${d.date.slice(0, 4)}) ${d.plain}`).join("; ")}.`
     : "";
   const body = `# Scott's Seafood San Jose
 
