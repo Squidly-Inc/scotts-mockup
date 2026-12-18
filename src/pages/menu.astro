@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { PROMOS, NEW_YEARS_EVE_ENDS } from "../lib/promo";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const url = (p: string) => `${base}${p}`;
@@ -350,7 +351,19 @@ const desserts: Menu = {
 
 const menus: Menu[] = [lunch, dinner, bar, happyHour, desserts];
 
+// New Year's Eve set menu, from the menu Sammy sent 18 Dec 2026. It shows above
+// the regular menus and removes itself (with its tab) when the promo ends.
+const nyeLive = Date.now() < Date.parse(NEW_YEARS_EVE_ENDS);
+const nyeReserve = PROMOS.find((p) => p.id === "new-years-eve-2026")?.href;
+const nyeCourses: { title: string; items: { name: string; desc?: string }[] }[] = [
+  { title: "First Course", items: [{ name: "Fresh Oysters on the Half Shell (2)" }, { name: "Jumbo Lump Crab Cakes (2)" }, { name: "Prawn Cocktail (2)" }, { name: "Artichoke & Spinach Dip" }] },
+  { title: "Second Course", items: [{ name: "House-Made Boston Clam Chowder" }, { name: "Lobster Bisque" }, { name: "Butter Lettuce Salad" }, { name: "Wedge Salad" }] },
+  { title: "Main Course", items: [{ name: "Crab-Stuffed Sustainable Salmon" }, { name: "Scallop Risotto" }, { name: "Miso-Glazed Chilean Sea Bass" }, { name: "Seafood Sauté" }, { name: "8 oz Filet Mignon Oscar" }, { name: "Surf & Turf (+$35)", desc: "6 oz filet mignon & 6 oz lobster tail" }] },
+  { title: "Dessert", items: [{ name: "Pistachio Crème Brûlée" }, { name: "Warm Molten Chocolate Cake" }] },
+];
+
 const tabs = [
+  ...(nyeLive ? [{ id: "new-years-eve", label: "New Year's Eve", endsAt: NEW_YEARS_EVE_ENDS }] : []),
   ...menus.map((m) => ({ id: m.id, label: m.label })),
   { id: "wine", label: "Wine" },
 ];
@@ -399,6 +412,7 @@ const signatureDishes = [
         {tabs.map((t) => (
           <a
             href={`#${t.id}`}
+            data-menu-ends={"endsAt" in t ? t.endsAt : undefined}
             class="text-cream/70 hover:text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold px-4 sm:px-6 py-3 whitespace-nowrap transition"
           >
             {t.label}
@@ -410,6 +424,42 @@ const signatureDishes = [
 
   <section class="bg-cream-soft py-16 sm:py-24">
     <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-20 sm:space-y-28">
+      {nyeLive && (
+        <div id="new-years-eve" data-menu-ends={NEW_YEARS_EVE_ENDS} class="scroll-mt-[160px] sm:scroll-mt-[180px]">
+          <div class="text-center mb-10 sm:mb-14">
+            <p class="text-gold-deep uppercase tracking-[0.3em] text-xs mb-3">Thursday, December 31, 2026</p>
+            <h2 class="font-display text-3xl sm:text-5xl text-ink leading-tight">New Year's Eve Dinner</h2>
+            <p class="text-ink text-base sm:text-lg mt-4">Four courses · $95 per person</p>
+            <p class="text-ink/70 text-sm italic mt-1">Choose one dish from each course</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-x-12 gap-y-12">
+            {nyeCourses.map((c) => (
+              <div>
+                <h3 class="font-display text-xl sm:text-2xl text-ink mb-2 pb-3 border-b border-gold/40 uppercase tracking-wider">{c.title}</h3>
+                <ul class="space-y-3 mt-5">
+                  {c.items.map((i) => (
+                    <li>
+                      <p class="text-ink font-medium text-base sm:text-lg">{i.name}</p>
+                      {i.desc && <p class="text-ink/70 text-sm leading-relaxed mt-0.5">{i.desc}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p class="text-center text-ink/70 text-sm italic mt-10">Tax and gratuity are not included · Chicken or vegetarian entrée available on request</p>
+          <p class="text-center mt-8">
+            <a href={nyeReserve} target="_blank" rel="noopener" data-promo-menu-reserve class="inline-block bg-gold text-ink text-xs font-semibold uppercase tracking-widest px-8 py-3 hover:bg-ink hover:text-cream transition">
+              Reserve Your Table →
+            </a>
+          </p>
+          <p class="text-center mt-8">
+            <a href={url("/menus/new-years-eve-2026-menu.pdf")} target="_blank" rel="noopener" class="inline-block text-xs font-semibold uppercase tracking-widest text-gold-deep border-b border-gold-deep pb-1 hover:text-ink hover:border-ink transition">
+              Download New Year's Eve PDF →
+            </a>
+          </p>
+        </div>
+      )}
       {menus.map((m) => (
         <div id={m.id} class="scroll-mt-[160px] sm:scroll-mt-[180px]">
           <div class="text-center mb-10 sm:mb-14">
@@ -496,4 +546,9 @@ const signatureDishes = [
       </div>
     </div>
   </section>
+  <script is:inline>
+    document.querySelectorAll("[data-menu-ends]").forEach(function (el) {
+      if (Date.now() >= Date.parse(el.getAttribute("data-menu-ends"))) el.remove();
+    });
+  </script>
 </Layout>

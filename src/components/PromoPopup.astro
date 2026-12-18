@@ -1,72 +1,87 @@
 ---
-import { PROMO, promoLive } from "../lib/promo";
-const img = PROMO.image;
-// The popup is sized from the artwork's own shape: never wider than maxWidth or
-// 92% of the screen, never taller than 88% of it.
-const sizing = `--promo-max:${img.maxWidth}px;--promo-ar:${(img.width / img.height).toFixed(4)}`;
-const closeTone = img.dark ? "sm:bg-cream/90 sm:text-ink" : "sm:bg-ink/80 sm:text-cream";
+import { livePromos } from "../lib/promo";
+const promos = livePromos();
+const ratio = (p: (typeof promos)[number]) => (p.image.width / p.image.height).toFixed(4);
 ---
 
-{promoLive() && (
-  <dialog
-    class="promo-dialog"
-    data-promo-popup
-    data-promo-id={PROMO.id}
-    data-promo-ends={PROMO.endsAt}
-    aria-label={PROMO.strip.title}
-    style={sizing}
-  >
-    <a href={PROMO.href} target="_blank" rel="noopener" data-promo-placement="popup" data-promo-id={PROMO.id} class="block">
-      <picture>
-        <source
-          type="image/webp"
-          srcset={`${img.webpSmall.src} ${img.webpSmall.width}w, ${img.webpLarge.src} ${img.webpLarge.width}w`}
-          sizes={`(min-width: ${Math.ceil(img.maxWidth / 0.92)}px) ${img.maxWidth}px, 92vw`}
-        />
-        <img
-          src={img.jpg}
-          width={img.width}
-          height={img.height}
-          alt={img.alt}
-          fetchpriority="low"
-          class="block w-full h-auto shadow-2xl"
-        />
-      </picture>
-    </a>
-    <button
-      type="button"
-      data-promo-close
-      autofocus
-      aria-label="Close"
-      class:list={["absolute -top-11 right-0 sm:top-3 sm:right-3 w-9 h-9 rounded-full bg-cream text-ink flex items-center justify-center hover:bg-ink hover:text-cream transition focus-visible:outline-2 focus-visible:outline-gold", closeTone]}
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
+{promos.length > 0 && (
+  <dialog class="promo-dialog" data-promo-popup aria-label="Holiday dinners at Scott's Seafood">
+    <div class="promo-cards" data-promo-cards>
+      {promos.map((p) => (
+        <div class="promo-card" data-promo-card={p.id} data-promo-ends={p.endsAt} data-promo-ratio={ratio(p)} style={`--ar:${ratio(p)}`}>
+          <a href={p.href} target="_blank" rel="noopener" data-promo-placement="popup" data-promo-id={p.id} class="block">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`${p.image.webpSmall.src} ${p.image.webpSmall.width}w, ${p.image.webpLarge.src} ${p.image.webpLarge.width}w`}
+                sizes="(min-width: 640px) 45vw, 88vw"
+              />
+              <img
+                src={p.image.jpg}
+                width={p.image.width}
+                height={p.image.height}
+                alt={p.image.alt}
+                fetchpriority="low"
+                class="block w-full h-auto shadow-2xl"
+              />
+            </picture>
+          </a>
+          {p.menu && (
+            <a href={p.menu.href} data-promo-placement="popup-menu" data-promo-id={p.id} class="promo-menu text-cream text-xs font-semibold uppercase tracking-widest hover:text-gold transition">
+              {p.menu.label} →
+            </a>
+          )}
+        </div>
+      ))}
+      <button
+        type="button"
+        data-promo-close
+        autofocus
+        aria-label="Close"
+        class="promo-close w-9 h-9 rounded-full bg-cream text-ink flex items-center justify-center hover:bg-ink hover:text-cream transition shadow-lg focus-visible:outline-2 focus-visible:outline-gold"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </dialog>
 )}
 
 <script>
-  // Popup: opens once per visitor shortly after load; closing it (X, Esc,
-  // backdrop click, or clicking through to OpenTable) is remembered.
+  // Popup: opens shortly after load when there is a promo this visitor has not
+  // closed yet, and then shows every live one. Closing it (X, Esc, a click
+  // beside the artwork, or clicking through) is remembered per promo.
   const dialog = document.querySelector<HTMLDialogElement>("[data-promo-popup]");
   if (dialog && typeof dialog.showModal === "function") {
-    const key = `scotts-promo-dismissed:${dialog.dataset.promoId}`;
-    let seen = false;
-    try { seen = localStorage.getItem(key) === "1"; } catch {}
-    if (!seen && Date.now() < Date.parse(dialog.dataset.promoEnds ?? "")) {
+    const key = (id: string) => `scotts-promo-dismissed:${id}`;
+    dialog.querySelectorAll<HTMLElement>("[data-promo-card]").forEach((c) => {
+      if (Date.now() >= Date.parse(c.dataset.promoEnds ?? "")) c.remove();
+    });
+    const cards = [...dialog.querySelectorAll<HTMLElement>("[data-promo-card]")];
+    const holder = dialog.querySelector<HTMLElement>("[data-promo-cards]")!;
+    holder.style.setProperty("--ar-sum", String(cards.reduce((n, c) => n + Number(c.dataset.promoRatio), 0)));
+    holder.style.setProperty("--gaps", String(Math.max(cards.length - 1, 0)));
+    const unseen = cards.some((c) => {
+      try { return localStorage.getItem(key(c.dataset.promoCard ?? "")) !== "1"; } catch { return true; }
+    });
+    if (unseen) {
       setTimeout(() => { if (!dialog.open) dialog.showModal(); }, 1200);
     }
-    dialog.addEventListener("close", () => {
-      try { localStorage.setItem(key, "1"); } catch {}
+    const remember = () => cards.forEach((c) => {
+      try { localStorage.setItem(key(c.dataset.promoCard ?? ""), "1"); } catch {}
     });
-    dialog.querySelector("[data-promo-close]")?.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.querySelector("a")?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", remember); // Esc or the phone's back button
+    dialog.addEventListener("close", remember);
+    dialog.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      remember();
+      if (t.closest("[data-promo-close]") || !t.closest("[data-promo-card] a")) dialog.close();
+      else setTimeout(() => dialog.close(), 0);
+    });
   }
 
-  // GA4 click tracking for both placements (strip + popup).
+  // GA4 click tracking for every placement (strip, popup, popup menu link).
   document.querySelectorAll<HTMLElement>("[data-promo-placement]").forEach((el) => {
     el.addEventListener("click", () => {
       const gtag = (window as any).gtag;
@@ -78,34 +93,57 @@ const closeTone = img.dark ? "sm:bg-cream/90 sm:text-ink" : "sm:bg-ink/80 sm:tex
 </script>
 
 <style is:global>
-  /* Tailwind's preflight zeroes dialog margins, so re-center explicitly. */
+  /* The dialog covers the screen and scrolls; the artwork sits centered in it. */
   .promo-dialog {
-    margin: auto;
+    margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
-    overflow: visible;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     max-width: none;
     max-height: none;
-    width: min(92vw, var(--promo-max, 720px), calc(88vh * var(--promo-ar, 1.414)));
-    width: min(92vw, var(--promo-max, 720px), calc(88svh * var(--promo-ar, 1.414)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  /* Below 640px the close button sits above the artwork, so leave room for it
-     on short screens (a small phone held sideways). */
-  @media (max-width: 639.98px) {
-    .promo-dialog {
-      width: min(92vw, var(--promo-max, 720px), calc((100vh - 104px) * var(--promo-ar, 1.414)));
-      width: min(92vw, var(--promo-max, 720px), calc((100svh - 104px) * var(--promo-ar, 1.414)));
+  .promo-dialog[open] { display: flex; }
+  /* Phones: one above the other, close button fixed in the corner. */
+  .promo-cards {
+    position: relative;
+    margin: auto;
+    padding: 60px 0 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .promo-card { width: min(88vw, 420px); }
+  .promo-menu { display: block; text-align: center; padding: 14px 4px 6px; }
+  .promo-close { position: fixed; top: 12px; right: 12px; z-index: 1; }
+  /* Wider screens: side by side at one shared height, close button on the corner. */
+  @media (min-width: 640px) {
+    .promo-cards {
+      --gap: 20px;
+      --h: min(700px, calc(100vh - 120px), calc((92vw - var(--gaps, 1) * var(--gap)) / var(--ar-sum, 1.8)));
+      --h: min(700px, calc(100svh - 120px), calc((92vw - var(--gaps, 1) * var(--gap)) / var(--ar-sum, 1.8)));
+      flex-direction: row;
+      align-items: flex-start;
+      gap: var(--gap);
+      padding: 0;
     }
+    .promo-card { width: calc(var(--h) * var(--ar)); position: relative; }
+    .promo-menu { position: absolute; top: 100%; left: 0; right: 0; }
+    .promo-close { position: absolute; top: -18px; right: -18px; }
   }
-  .promo-dialog::backdrop { background: rgb(26 28 29 / 0.72); }
-  .promo-dialog[open] { animation: promoIn 0.35s ease-out both; }
+  .promo-dialog::backdrop { background: rgb(26 28 29 / 0.78); }
+  .promo-dialog[open] .promo-card { animation: promoIn 0.35s ease-out both; }
   @keyframes promoIn {
     from { opacity: 0; transform: translateY(12px) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .promo-dialog[open] { animation: none; }
+    .promo-dialog[open] .promo-card { animation: none; }
   }
   html:has(.promo-dialog[open]) { overflow: hidden; }
 </style>

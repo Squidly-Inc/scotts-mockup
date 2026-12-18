@@ -1,29 +1,35 @@
 ---
-import { PROMO, promoLive } from "../lib/promo";
+import { livePromos } from "../lib/promo";
+const promos = livePromos();
 ---
 
-{promoLive() && (
-  <a
-    href={PROMO.href}
-    target="_blank"
-    rel="noopener"
-    data-promo-strip
-    data-promo-ends={PROMO.endsAt}
-    data-promo-placement="strip"
-    data-promo-id={PROMO.id}
-    class="block bg-cream text-ink text-center text-[0.7rem] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.18em] px-3 sm:px-4 py-2.5 hover:bg-gold-light transition"
-  >
-    <span class="font-semibold">{PROMO.strip.title}</span>
-    <span class="hidden sm:inline text-ink/70"> · {PROMO.strip.detail}</span>
-    <span class="text-gold-deep font-semibold ml-2 sm:ml-4 whitespace-nowrap">
-      <span class="hidden sm:inline">{PROMO.strip.cta}</span>
-      <span class="sm:hidden">Reserve</span> →
-    </span>
-  </a>
+{promos.length > 0 && (
+  <div data-promo-strip class="bg-cream text-ink flex justify-center text-[0.7rem] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.14em]">
+    {promos.map((p) => (
+      <a
+        href={p.href}
+        target="_blank"
+        rel="noopener"
+        data-promo-ends={p.endsAt}
+        data-promo-placement="strip"
+        data-promo-id={p.id}
+        aria-label={`${p.strip.title} at Scott's, ${p.strip.detail}. Reserve your table`}
+        class="flex-1 text-center px-2 sm:px-4 py-2.5 whitespace-nowrap hover:bg-gold-light transition border-l border-ink/15 first:border-l-0"
+      >
+        <span class="font-semibold">{p.strip.title}</span>
+        <span class="hidden lg:inline text-ink/70"> · {p.strip.detail}</span>
+        <span class="text-gold-deep font-semibold ml-1 sm:ml-3">
+          <span class="hidden sm:inline">Reserve </span>→
+        </span>
+      </a>
+    ))}
+  </div>
   <script is:inline>
-    (function () {
-      var el = document.currentScript && document.currentScript.previousElementSibling;
-      if (el && Date.now() >= Date.parse(el.getAttribute("data-promo-ends"))) el.remove();
-    })();
+    document.querySelectorAll("[data-promo-strip]").forEach(function (strip) {
+      strip.querySelectorAll("[data-promo-ends]").forEach(function (el) {
+        if (Date.now() >= Date.parse(el.getAttribute("data-promo-ends"))) el.remove();
+      });
+      if (!strip.querySelector("[data-promo-ends]")) strip.remove();
+    });
   </script>
 )}
